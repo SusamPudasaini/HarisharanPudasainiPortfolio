@@ -9,7 +9,7 @@ export function Navbar(){const[s,setS]=useState(false);const[o,setO]=useState(fa
 useEffect(()=>{const f=()=>setS(window.scrollY>40);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[])
 return(<header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${s||o?'bg-navy shadow-lg py-3':'bg-transparent py-5'}`}>
 <nav aria-label="Primary" className="mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between">
-<a href="#home" className={`text-xs md:text-sm tracking-[.3em] ${s||o?'text-white':'text-navy'}`}>HARISHARAN PUDASAINI</a>
+<a href="#home" className={`text-xs md:text-sm tracking-[.3em] ${s||o?'text-white':'text-navy'}`}>HARISHARAN test PUDASAINI</a>
 <ul className="hidden lg:flex items-center gap-4">{nav.map(n=><li key={n}><a href={'#'+navTargets[n]} className={`relative text-sm group ${s?'text-white/85':'text-navy'}`}>{n}<span className="absolute -bottom-1 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full"/></a></li>)}
 <li><a href={site.cv} download className="whitespace-nowrap border border-gold text-gold bg-transparent hover:bg-gold hover:text-navy px-4 py-2 text-sm transition-colors">Download CV</a></li></ul>
 <button className={`lg:hidden p-2 ${s||o?'text-white':'text-navy'}`} aria-label={o?'Close menu':'Open menu'} aria-expanded={o} onClick={()=>setO(!o)}><FontAwesomeIcon icon={o?faXmark:faBars} size="lg"/></button></nav>
